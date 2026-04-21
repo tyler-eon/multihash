@@ -50,13 +50,6 @@ Extract the algorithm name, digest size, and raw digest from a multihash binary:
 # => {"sha2-256", 32, <<185, 77, 39, ...>>}
 ```
 
-You can optionally re-encode the digest with a multibase encoding:
-
-```elixir
-{algorithm, size, encoded_digest} = Multihash.decode(multihash, base: :base16)
-# => {"sha2-256", 32, "fb94d27..."}
-```
-
 ## Custom hash algorithms
 
 The `Multihash.Algorithm` behaviour defines the contract for hash algorithm modules:
@@ -76,7 +69,7 @@ The built-in `Multihash.Identity` and `Multihash.SHA256Trunc254Padded` modules i
 
 ## Dependencies
 
-This library depends on [multicodec](https://github.com/tyler-eon/multicodec) for codec prefix encoding and [multibase](https://github.com/tyler-eon/multibase) for optional digest formatting.
+This library depends on [multicodec](https://github.com/tyler-eon/multicodec) for codec prefix encoding.
 
 ## Part of the multiformats ecosystem
 

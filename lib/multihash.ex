@@ -14,16 +14,11 @@ defmodule Multihash do
 
   @doc """
   Decodes multihash binary data into a tuple of the hash type, digest size, and digest binary.
-
-  Can pass an option to `:base` to encode the digest binary into a different format using multibase. Any base supported by `Multibase.encode/2` can be used here, otherwise you will receive an error.
   """
-  def decode(data, opts \\ []) do
+  def decode(data) do
     {:ok, {hash, content}} = Multicodec.decode(data)
     {size, digest} = Varint.LEB128.decode(content)
-    case Keyword.get(opts, :base) do
-      nil -> {hash, size, digest}
-      base -> {hash, size, Multibase.encode(digest, base)}
-    end
+    {hash, size, digest}
   end
 
   @doc """

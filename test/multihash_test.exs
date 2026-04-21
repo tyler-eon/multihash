@@ -107,20 +107,10 @@ defmodule MultihashTest do
       assert digest == @test_data
     end
 
-    test "decodes with base encoding option" do
+    test "digest is raw binary" do
       encoded = Multihash.encode!(@test_data, "sha2-256")
-      {algo, size, base_encoded_digest} = Multihash.decode(encoded, base: :base16)
-      assert algo == "sha2-256"
-      assert size == 32
-      # Should start with "f" (base16 prefix)
-      assert String.starts_with?(base_encoded_digest, "f")
-    end
-
-    test "decodes with base58btc encoding option" do
-      encoded = Multihash.encode!(@test_data, "sha2-256")
-      {_algo, _size, base_encoded_digest} = Multihash.decode(encoded, base: :base58btc)
-      # Should start with "z" (base58btc prefix)
-      assert String.starts_with?(base_encoded_digest, "z")
+      {_algo, size, digest} = Multihash.decode(encoded)
+      assert byte_size(digest) == size
     end
   end
 

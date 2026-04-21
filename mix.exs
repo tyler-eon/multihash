@@ -26,7 +26,6 @@ defmodule Multihash.MixProject do
   defp deps do
     [
       {:multicodec, path: "../multicodec"},
-      {:multibase, path: "../multibase"},
       {:varint, "~> 1.4"},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false}
     ]
