@@ -1,31 +1,47 @@
 defmodule Multihash.MixProject do
   use Mix.Project
 
+  @version "0.1.0"
+  @source_url "https://github.com/tyler-eon/multihash"
+
   def project do
     [
       app: :multihash,
-      version: "0.1.0",
+      version: @version,
       elixir: "~> 1.18",
       description: "An Elixir implementation of the multihash specification for self-describing hash digests.",
       package: package(),
-      deps: deps()
+      deps: deps(),
+      docs: docs(),
+      source_url: @source_url
     ]
   end
 
   def package do
     [
-      name: "multihash",
+      name: "multihash_ex",
       maintainers: ["Tyler Eon"],
-      licenses: ["MIT"],
+      licenses: ["MPL-2.0"],
       links: %{
-        "GitHub" => "https://github.com/tyler-eon/multihash"
-      }
+        "GitHub" => @source_url
+      },
+      files: ~w(lib .formatter.exs mix.exs README.md LICENSE)
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      name: "Multihash",
+      source_ref: "v#{@version}",
+      source_url: @source_url,
+      extras: ["README.md", "LICENSE"]
     ]
   end
 
   defp deps do
     [
-      {:multicodec, path: "../multicodec"},
+      {:multicodec, "~> 0.1", hex: :multicodec_ex},
       {:varint, "~> 1.4"},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false}
     ]
